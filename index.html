@@ -1913,6 +1913,24 @@
           </button>
           <button type="button" class="lang-voice-btn" data-voice-lang="zh" aria-label="中文语音试听">🔊 语音</button>
         </div>
+        <div class="lang-card">
+          <button type="button" class="lang-select-btn" data-lang="ru">
+            <svg class="flag-svg" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="8" fill="#fff"/><rect y="8" width="36" height="8" fill="#0039A6"/><rect y="16" width="36" height="8" fill="#D52B1E"/></svg>
+            <div><span class="lang-native">Русский</span><span class="lang-en">Rusça</span></div>
+          </button><button type="button" class="lang-voice-btn" data-voice-lang="ru" aria-label="Предпрослушивание русского голоса">🔊 Голос</button>
+        </div>
+        <div class="lang-card">
+          <button type="button" class="lang-select-btn" data-lang="pt">
+            <svg class="flag-svg" viewBox="0 0 36 24" aria-hidden="true"><rect width="14" height="24" fill="#006600"/><rect x="14" width="22" height="24" fill="#FF0000"/><circle cx="14" cy="12" r="5" fill="#FFCC00"/></svg>
+            <div><span class="lang-native">Português</span><span class="lang-en">Portekizce</span></div>
+          </button><button type="button" class="lang-voice-btn" data-voice-lang="pt" aria-label="Prévia de voz em português">🔊 Voz</button>
+        </div>
+        <div class="lang-card">
+          <button type="button" class="lang-select-btn" data-lang="it">
+            <svg class="flag-svg" viewBox="0 0 36 24" aria-hidden="true"><rect width="12" height="24" fill="#009246"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#CE2B37"/></svg>
+            <div><span class="lang-native">Italiano</span><span class="lang-en">İtalyanca</span></div>
+          </button><button type="button" class="lang-voice-btn" data-voice-lang="it" aria-label="Anteprima vocale italiana">🔊 Voce</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1976,11 +1994,15 @@
 
           <div class="sun-card">
             <h3 id="sunTitle">🌅 Nemrut Zirve Geri Sayımı</h3>
+            <div class="cold-alert" id="winterNote" hidden></div>
+            <div id="countdownMode" style="margin-top:8px;font-weight:700;text-align:center"></div>
             <div class="countdown-box" id="sunCountdown">00:00:00</div>
+            <div id="departureNote" style="margin-bottom:10px;font-size:13px;font-weight:600" hidden></div>
             <div class="sun-meta">
               <span id="sunriseLabel">Gün Doğumu: --:--</span>
               <span id="sunsetLabel">Gün Batımı: --:--</span>
             </div>
+            <div class="cold-alert" id="offlineNote" hidden></div>
             <div class="weather-panel" id="weatherPanel" aria-live="polite">
               <div class="weather-heading"><strong id="weatherTitle">🌤️ Kahta Günlük Hava Durumu</strong><span id="weatherUpdated">Veriler yükleniyor…</span></div>
               <div class="weather-current" id="weatherCurrent"><span class="weather-loading">Hava durumu bilgileri alınıyor…</span></div>
@@ -3346,6 +3368,69 @@
           sos: "紧急情况下，可在 SOS 区域一键分享 GPS 坐标，或拨打 112 急救与 156 宪兵电话。",
           general: "我是 Tulpar！你可以问我关于内姆鲁特山（2150米）、詹代雷桥、卡拉库什王室封土墓、阿尔塞米亚、耶尼卡莱、谢伊坦石桥、交通方式以及生肉丸、赫塔普烤饼、贝斯尼烤盘菜和希利克甜点的问题。"
         }
+      },
+      ru: {
+        btn: "🤖 Tulpar AI", title: "Tulpar • ИИ-гид по Кахте",
+        sub: "Отвечает на вопросы о Кахте на выбранном вами языке",
+        placeholder: "Задайте вопрос о Кахте на русском языке...",
+        greeting: "Здравствуйте! Я Tulpar, ваш туристический ИИ-помощник. Спрашивайте о горе Немрут, мосте Джендере, кургане Каракуш, транспорте, местной кухне и достопримечательностях Кахты.",
+        thinking: "Tulpar готовит ответ...", speakMsg: "🔊 Слушать",
+        chips: [
+          {label:"Как добраться до горы Немрут?",topic:"transport"},
+          {label:"Что попробовать из еды в Кахте?",topic:"food"},
+          {label:"Предложи маршрут на один день",topic:"route"},
+          {label:"Какие исторические места стоит посетить?",topic:"monuments"}
+        ],
+        answers: {
+          transport:"До региона можно добраться через аэропорт Адыяман (ADF), центр Кахты или автовокзал. Дорога к вершине Немрута находится примерно в 43–45 км от Кахты; наверху предстоит короткая прогулка. Возьмите тёплую одежду.",
+          food:"Среди местных блюд выделяются адыяманский чиг-кёфте, хыта́п, тава из Бесни, ичли-кёфте, баклажанная запеканка и десерт шиллик. Попробуйте также гранатовый соус и местные острые соусы.",
+          route:"Маршрут по Коммагене на один день:\n• 09:30 — Курган Каракуш\n• 10:30 — Мост Джендере\n• 12:00 — Арсемия и Ени-Кале\n• 15:30 — Вершина горы Немрут. Для вечерней прохлады возьмите тёплую куртку.",
+          monuments:"Главные достопримечательности: гора Немрут (2150 м, объект ЮНЕСКО), мост Джендере, курган Каракуш, древний город Арсемия, крепость Ени-Кале и мост Шейтан.",
+          sos:"В экстренной ситуации откройте раздел SOS, чтобы поделиться GPS-координатами, или позвоните по номеру 112. Для связи с жандармерией — 156.",
+          general:"Я Tulpar! Задавайте вопросы о горе Немрут, мосте Джендере, Каракуше, Арсемии, Ени-Кале, транспорте, местной кухне и маршрутах по Кахте. Я отвечаю на русском языке."
+        }
+      },
+      pt: {
+        btn: "🤖 Tulpar AI", title: "Tulpar • Guia de IA de Kahta",
+        sub: "Responde às suas perguntas sobre Kahta no idioma selecionado",
+        placeholder: "Faça uma pergunta sobre Kahta em português...",
+        greeting: "Olá! Sou Tulpar, o seu assistente turístico. Pergunte-me sobre o Monte Nemrut, a Ponte Cendere, o Túmulo de Karakuş, transportes, gastronomia local e os pontos históricos de Kahta.",
+        thinking: "Tulpar está a preparar uma resposta...", speakMsg: "🔊 Ouvir",
+        chips: [
+          {label:"Como chegar ao Monte Nemrut?",topic:"transport"},
+          {label:"O que comer em Kahta?",topic:"food"},
+          {label:"Sugira um roteiro de um dia",topic:"route"},
+          {label:"Quais são os locais históricos a visitar?",topic:"monuments"}
+        ],
+        answers: {
+          transport:"Pode chegar à região pelo Aeroporto de Adıyaman (ADF), pelo centro de Kahta ou pelo terminal rodoviário. A estrada até ao cume do Monte Nemrut fica a cerca de 43–45 km de Kahta e inclui uma curta caminhada no topo. Leve roupa quente.",
+          food:"Entre as especialidades locais estão o Çiğ Köfte de Adıyaman, Hıtap, Besni Tavası, İçli Köfte, pratos de beringela e a sobremesa Şillik. Também pode experimentar melaço de romã e molhos picantes regionais.",
+          route:"Roteiro de um dia pela Comagena:\n• 09:30 — Túmulo de Karakuş\n• 10:30 — Ponte Cendere\n• 12:00 — Arsemia e Yeni Kale\n• 15:30 — Cume do Monte Nemrut. Leve um casaco quente para o final do dia.",
+          monuments:"Os principais locais históricos são o Monte Nemrut (2150 m, Património Mundial da UNESCO), a Ponte Cendere, o Túmulo de Karakuş, a antiga cidade de Arsemia, o Castelo Yeni Kale e a Ponte Şeytan.",
+          sos:"Em caso de emergência, use a secção SOS para partilhar a sua localização GPS ou ligue 112. Para a Gendarmaria, ligue 156.",
+          general:"Sou Tulpar! Pode perguntar sobre o Monte Nemrut, a Ponte Cendere, Karakuş, Arsemia, Yeni Kale, transportes, gastronomia local e roteiros em Kahta. Responderei em português."
+        }
+      },
+      it: {
+        btn: "🤖 Tulpar AI", title: "Tulpar • Guida IA di Kahta",
+        sub: "Risponde alle domande su Kahta nella lingua selezionata",
+        placeholder: "Fai una domanda su Kahta in italiano...",
+        greeting: "Ciao! Sono Tulpar, il tuo assistente turistico. Puoi chiedermi informazioni sul Monte Nemrut, sul Ponte Cendere, sul Tumulo di Karakuş, sui trasporti, sulla cucina locale e sui luoghi storici di Kahta.",
+        thinking: "Tulpar sta preparando una risposta...", speakMsg: "🔊 Ascolta",
+        chips: [
+          {label:"Come si arriva al Monte Nemrut?",topic:"transport"},
+          {label:"Cosa si mangia a Kahta?",topic:"food"},
+          {label:"Suggerisci un itinerario di un giorno",topic:"route"},
+          {label:"Quali siti storici vale la pena visitare?",topic:"monuments"}
+        ],
+        answers: {
+          transport:"La zona è raggiungibile tramite l'aeroporto di Adıyaman (ADF), il centro di Kahta o la stazione degli autobus. La strada per la cima del Monte Nemrut dista circa 43–45 km da Kahta e prevede una breve camminata in vetta. Porta con te una giacca calda.",
+          food:"Tra le specialità locali ci sono il Çiğ Köfte di Adıyaman, l'Hıtap, il Besni Tavası, l'İçli Köfte, piatti a base di melanzane e il dolce Şillik. Da provare anche la melassa di melagrana e le salse piccanti locali.",
+          route:"Itinerario di un giorno nella Commagene:\n• 09:30 — Tumulo di Karakuş\n• 10:30 — Ponte Cendere\n• 12:00 — Arsemia e Yeni Kale\n• 15:30 — Cima del Monte Nemrut. Porta una giacca calda per la sera.",
+          monuments:"I principali luoghi storici sono il Monte Nemrut (2150 m, patrimonio UNESCO), il Ponte Cendere, il Tumulo di Karakuş, l'antica città di Arsemia, il Castello Yeni Kale e il Ponte Şeytan.",
+          sos:"In caso di emergenza, usa la sezione SOS per condividere la posizione GPS oppure chiama il 112. Per la Gendarmeria chiama il 156.",
+          general:"Sono Tulpar! Chiedimi del Monte Nemrut, del Ponte Cendere, di Karakuş, Arsemia, Yeni Kale, dei trasporti, della cucina locale e degli itinerari a Kahta. Risponderò in italiano."
+        }
       }
     };
 
@@ -4150,12 +4235,95 @@
           {q:"如何前往卡赫塔？",a:"可以乘车前往。乘飞机的游客可选择阿德亚曼机场，并另行安排后续交通。出行前请查询最新班次。"},
           {q:"在哪里查询开放时间和门票价格？",a:"开放时间、票价和季节性关闭可能变化。请查看相关官方机构的最新公告。"}
         ]
+      },
+      ru: {
+        natureKicker:"Природные красоты",natureTitle:"Природа и открытия",natureSubtitle:"Откройте для себя природные пейзажи вокруг Кахты.",natureTag:"🌿 Природа",photoSource:"Источник фотографии",
+        spots:[
+          {title:"Плотина Ататюрка и берега водохранилища",desc:"Широкие виды на водохранилище на реке Евфрат и окружающие пейзажи."},
+          {title:"Сельские пейзажи окрестностей Кахты",desc:"Холмы, долины и сельские поселения вокруг района."},
+          {title:"Ручей Кахта",desc:"Виды водного потока, проходящего через долины и рядом с историческими мостами."}
+        ],
+        faqKicker:"Путеводитель для посетителей",faqTitle:"Что интересует туристов",faqSubtitle:"Полезная информация перед поездкой в Кахту.",
+        faqs:[
+          {q:"Когда лучше всего посещать Кахту?",a:"Весна и осень обычно подходят для путешествий благодаря более мягкой погоде. Летом днём может быть жарко, а зимой в высокогорных районах бывает холоднее."},
+          {q:"Что нужно учитывать при поездке на гору Немрут?",a:"Вершина находится на большой высоте, поэтому там может быть прохладнее, чем в центре района. Заранее проверьте прогноз погоды, возьмите тёплую одежду по сезону и удобную обувь для ходьбы. Перед поездкой уточните состояние дорог и условия посещения у операторов или официальных источников."},
+          {q:"Сколько времени нужно выделить на осмотр исторических мест?",a:"Время зависит от количества мест, состояния дорог и скорости ходьбы. Прежде чем планировать Немрут, Джендере, Каракуш, Арсемию и Ени-Кале на один день, проверьте расстояния и актуальные условия посещения."},
+          {q:"Как добраться до Кахты?",a:"До Кахты можно добраться автомобильным транспортом. Путешественники, выбирающие самолёт, могут воспользоваться аэропортом Адыямана; дальнейший трансфер до Кахты нужно организовать отдельно. Перед поездкой проверяйте актуальное расписание перевозчиков."},
+          {q:"Где узнать часы посещения и стоимость входа?",a:"Часы работы, стоимость билетов и сезонные закрытия могут меняться. Перед посещением проверяйте актуальные объявления Министерства культуры и туризма, администрации музея или археологического объекта либо соответствующих официальных учреждений."}
+        ]
+      },
+      pt: {
+        natureKicker:"Belezas naturais",natureTitle:"Natureza e descoberta",natureSubtitle:"Explore as paisagens naturais em redor de Kahta.",natureTag:"🌿 Natureza",photoSource:"Fonte da fotografia",
+        spots:[
+          {title:"Barragem de Atatürk e margens",desc:"Vistas amplas da albufeira no rio Eufrates e da paisagem envolvente."},
+          {title:"Paisagens rurais em redor de Kahta",desc:"Colinas, vales e povoações rurais nas proximidades do município."},
+          {title:"Ribeiro de Kahta",desc:"Paisagens do curso de água que atravessa vales e passa perto de pontes históricas."}
+        ],
+        faqKicker:"Guia do visitante",faqTitle:"Perguntas dos turistas",faqSubtitle:"Informações úteis antes de visitar Kahta.",
+        faqs:[
+          {q:"Qual é a melhor altura para visitar Kahta?",a:"A primavera e o outono são geralmente mais agradáveis, devido às temperaturas moderadas. As tardes de verão podem ser quentes e, no inverno, as zonas mais elevadas podem ser mais frias."},
+          {q:"O que devo ter em atenção ao visitar o Monte Nemrut?",a:"O cume fica a grande altitude e pode ser mais frio do que o centro da localidade. Consulte a previsão meteorológica, leve roupa quente adequada à estação e calçado confortável para caminhar. Antes de partir, confirme as condições da estrada e da visita junto dos operadores ou de fontes oficiais."},
+          {q:"Quanto tempo devo reservar para visitar os locais históricos?",a:"O tempo depende do número de locais, das condições das estradas e do ritmo da caminhada. Antes de planear visitar Nemrut, Cendere, Karakuş, Arsemia e Yeni Kale no mesmo dia, confirme as distâncias e as condições atuais de visita."},
+          {q:"Como posso chegar a Kahta?",a:"É possível chegar a Kahta por estrada. Quem viajar de avião pode utilizar o Aeroporto de Adıyaman; o transporte entre o aeroporto e Kahta deve ser planeado separadamente. Consulte os horários atualizados das transportadoras antes da viagem."},
+          {q:"Onde posso consultar os horários de visita e os preços de entrada?",a:"Os horários, os preços e os encerramentos sazonais podem mudar. Antes da visita, consulte os comunicados atualizados do Ministério da Cultura e do Turismo, da entidade responsável pelo museu ou sítio arqueológico ou de outras instituições oficiais competentes."}
+        ]
+      },
+      it: {
+        natureKicker:"Bellezze naturali",natureTitle:"Natura e scoperta",natureSubtitle:"Esplora i paesaggi naturali nei dintorni di Kahta.",natureTag:"🌿 Natura",photoSource:"Fonte della foto",
+        spots:[
+          {title:"Diga di Atatürk e rive",desc:"Ampie vedute del bacino sul fiume Eufrate e del paesaggio circostante."},
+          {title:"Paesaggi rurali intorno a Kahta",desc:"Colline, valli e insediamenti rurali nei dintorni del distretto."},
+          {title:"Torrente di Kahta",desc:"Paesaggi del corso d'acqua che attraversa le valli e passa vicino ai ponti storici."}
+        ],
+        faqKicker:"Guida per i visitatori",faqTitle:"Le domande dei turisti",faqSubtitle:"Informazioni utili prima di visitare Kahta.",
+        faqs:[
+          {q:"Qual è il periodo migliore per visitare Kahta?",a:"La primavera e l'autunno sono generalmente più adatti alle visite grazie al clima mite. I pomeriggi estivi possono essere caldi, mentre in inverno le zone più elevate possono essere più fredde."},
+          {q:"A cosa devo prestare attenzione visitando il Monte Nemrut?",a:"La vetta si trova ad alta quota e può essere più fredda rispetto al centro del paese. Controlla le previsioni, porta abiti caldi adatti alla stagione e scarpe comode da camminata. Prima di partire, verifica le condizioni della strada e della visita presso gli operatori o le fonti ufficiali."},
+          {q:"Quanto tempo devo dedicare ai siti storici?",a:"Il tempo dipende dal numero di luoghi, dalle condizioni delle strade e dal ritmo di camminata. Prima di programmare Nemrut, Cendere, Karakuş, Arsemia e Yeni Kale nello stesso giorno, controlla le distanze e le condizioni aggiornate per le visite."},
+          {q:"Come posso raggiungere Kahta?",a:"Kahta è raggiungibile su strada. Chi viaggia in aereo può utilizzare l'aeroporto di Adıyaman; il trasferimento dall'aeroporto a Kahta va organizzato separatamente. Prima del viaggio, controlla gli orari aggiornati dei trasporti."},
+          {q:"Dove posso controllare gli orari di visita e i prezzi dei biglietti?",a:"Gli orari, i prezzi e le chiusure stagionali possono cambiare. Prima della visita, consulta gli avvisi aggiornati del Ministero della Cultura e del Turismo, del gestore del museo o del sito archeologico oppure delle istituzioni ufficiali competenti."}
+        ]
       }
     };
 
+    // Russian, Portuguese and Italian interface translations.
+    const EXTRA_MONUMENT_I18N = {
+      ru: {
+        nemrut:{name:"Древний Немрут-Даг",loc:"Высота 2150 м • Коммагена",desc:"Святилище и царская усыпальница Антиоха I, известные огромными статуями богов и царя.",audio:"Немрут-Даг возвышается примерно на 2150 метров над уровнем моря. Царь Коммагены Антиох I создал здесь святилище и погребальный комплекс, объединившие греческие и персидские традиции. Каменный курган имеет около 50 метров в высоту и 145 метров в диаметре. На восточной, западной и северной террасах находятся статуи богов, царя и животных-хранителей. Некоторые известняковые статуи достигают 8–10 метров. Памятник включён в список Всемирного наследия ЮНЕСКО в 1987 году. Не поднимайтесь на статуи и не прикасайтесь к ним."},
+        cendere:{name:"Мост Джендере",loc:"Река Кахта • Римская эпоха",desc:"Римский каменный мост с одной большой аркой, построенный во времена императора Септимия Севера.",audio:"Мост Джендере пересекает ручей Кахта и является выдающимся примером римской инженерии. Он был построен во времена императора Септимия Севера (193–211 годы нашей эры). Каменные блоки тщательно обработаны и соединены без раствора. Длина моста составляет около 120 метров, ширина — около 7 метров. Надписи на колоннах посвящены императору, его супруге Юлии Домне и их сыновьям Каракалле и Гете. Мост соединял берега долины и демонстрировал мастерство римских строителей."},
+        karakus:{name:"Курган Каракуш",loc:"Коммагена • Царская усыпальница",desc:"Монументальная гробница женщин царской семьи Коммагены, известная каменными колоннами и орлом.",audio:"Курган Каракуш — погребальный памятник, связанный с женщинами царской семьи Коммагены. На территории находятся высокие каменные колонны, одна из которых увенчана фигурой орла. Памятник отражает погребальные традиции и художественное мастерство древнего царства. Осматривайте сооружение с обозначенных дорожек и берегите исторические камни."},
+        arsemia:{name:"Древний город Арсемия",loc:"Коммагена • Древнее поселение",desc:"Важный древний центр Коммагены с рельефами, надписями и остатками священных сооружений.",audio:"Арсемия была одним из важных центров царства Коммагена. Здесь сохранились скальные рельефы, надписи и архитектурные следы, рассказывающие о царской власти и религиозной жизни. Среди наиболее известных памятников — рельефное изображение рукопожатия и длинная греческая надпись. Место позволяет представить историю и культурные связи древней Коммагены."},
+        yenikale:{name:"Крепость Ени-Кале",loc:"Долина Кахта • Средневековье",desc:"Многоэтапная крепость на крутых скалах у Кочахисара с цистернами, мечетью и остатками дворца.",audio:"Крепость Ени-Кале расположена на высоких скалах возле Кочахисара и возвышается над долиной Кахта. Её ранняя история точно не установлена; истоки могут относиться к эпохе Коммагены. Позднее крепость использовали и перестраивали в римский, артукидский, сельджукский, мамлюкский и османский периоды. Внутри находятся остатки дворцовых помещений, мечети, рынка, бани, темницы, цистерн и водных каналов. С высоты открывается вид на долину и Арсемию."},
+        seytan:{name:"Чёртов мост",loc:"Окрестности Кахты • Исторический мост",desc:"Исторический каменный мост в окрестностях Кахты, связанный с местными преданиями.",audio:"Чёртов мост — одно из исторических сооружений, которые можно увидеть в окрестностях Кахты. Его название связано с местными преданиями, передаваемыми из поколения в поколение. Каменная конструкция напоминает о традиционных способах строительства и о важности переходов через водные потоки и долины. При посещении соблюдайте осторожность и не повреждайте историческую кладку."}
+      },
+      pt: {
+        nemrut:{name:"Sítio Arqueológico do Monte Nemrut",loc:"Altitude de 2.150 m • Comagena",desc:"Santuário e túmulo monumental do rei Antíoco I, famoso pelas enormes estátuas de deuses e do rei.",audio:"O Monte Nemrut fica a cerca de 2.150 metros acima do nível do mar. O rei Antíoco I da Comagena construiu aqui um santuário e complexo funerário que reúne tradições gregas e persas. O túmulo em forma de monte de pedras tem cerca de 50 metros de altura e 145 metros de diâmetro. Nas plataformas leste, oeste e norte encontram-se estátuas de deuses, do rei e de animais protetores. Algumas estátuas de calcário atingem 8 a 10 metros. O local foi inscrito na Lista do Património Mundial da UNESCO em 1987. Não suba nem toque nas estátuas."},
+        cendere:{name:"Ponte de Cendere",loc:"Ribeiro de Kahta • Época romana",desc:"Ponte romana de pedra com um grande arco, construída durante o reinado do imperador Septímio Severo.",audio:"A Ponte de Cendere atravessa o ribeiro de Kahta e é um exemplo notável da engenharia romana. Foi construída durante o reinado do imperador Septímio Severo, entre 193 e 211 d.C. Os blocos de pedra cuidadosamente talhados foram unidos sem argamassa. A ponte tem aproximadamente 120 metros de comprimento e 7 metros de largura. As inscrições nas colunas homenageiam o imperador, a sua esposa Júlia Domna e os filhos Caracala e Geta. A ponte ligava as margens do vale e demonstra a competência dos construtores romanos."},
+        karakus:{name:"Túmulo de Karakuş",loc:"Comagena • Túmulo real",desc:"Monumento funerário associado às mulheres da família real da Comagena, conhecido pelas colunas de pedra e pela águia.",audio:"O Túmulo de Karakuş é um monumento funerário associado às mulheres da família real da Comagena. No local existem colunas altas de pedra, uma delas encimada por uma figura de águia. O monumento revela tradições funerárias e a arte do antigo reino. Visite a área pelos caminhos indicados e preserve as estruturas históricas."},
+        arsemia:{name:"Antiga cidade de Arsemia",loc:"Comagena • Cidade antiga",desc:"Importante centro da Comagena, com relevos rupestres, inscrições e vestígios de edifícios sagrados.",audio:"Arsemia foi um dos centros importantes do Reino da Comagena. No local sobrevivem relevos esculpidos na rocha, inscrições e vestígios arquitetónicos que revelam aspetos do poder real e da vida religiosa. Entre os elementos mais conhecidos estão um relevo de aperto de mãos e uma longa inscrição em grego. O sítio ajuda a compreender a história e as ligações culturais da antiga Comagena."},
+        yenikale:{name:"Castelo de Yeni Kale",loc:"Vale de Kahta • Período medieval",desc:"Fortaleza de várias épocas sobre falésias junto a Kocahisar, com cisternas, mesquita e vestígios de palácio.",audio:"O Castelo de Yeni Kale ergue-se sobre altas falésias perto de Kocahisar, dominando o vale de Kahta. A data das primeiras construções não é conhecida com certeza; as origens poderão remontar ao período da Comagena. A fortaleza foi posteriormente utilizada e modificada nos períodos romano, artúquida, seljúcida, mameluco e otomano. No interior encontram-se vestígios de palácios, mesquita, mercado, banho, masmorra, cisternas e canais de água. Do alto avista-se o vale e Arsemia."},
+        seytan:{name:"Ponte do Diabo",loc:"Arredores de Kahta • Ponte histórica",desc:"Ponte histórica de pedra nos arredores de Kahta, associada às lendas locais.",audio:"A Ponte do Diabo é uma das estruturas históricas que podem ser visitadas nos arredores de Kahta. O seu nome está ligado a lendas locais transmitidas ao longo das gerações. A construção em pedra recorda técnicas tradicionais e a importância das passagens sobre cursos de água e vales. Durante a visita, tenha cuidado e não danifique a alvenaria histórica."}
+      },
+      it: {
+        nemrut:{name:"Sito archeologico del Monte Nemrut",loc:"Altitudine 2.150 m • Commagene",desc:"Santuario e monumentale tomba del re Antioco I, celebre per le gigantesche statue di divinità e del sovrano.",audio:"Il Monte Nemrut si trova a circa 2.150 metri sul livello del mare. Il re Antioco I di Commagene fece costruire qui un santuario e un complesso funerario che uniscono tradizioni greche e persiane. Il tumulo di pietre è alto circa 50 metri e ha un diametro di 145 metri. Sulle terrazze orientale, occidentale e settentrionale si trovano statue di divinità, del re e di animali protettori. Alcune statue in pietra calcarea raggiungono gli 8–10 metri. Il sito è stato inserito nella lista del Patrimonio Mondiale UNESCO nel 1987. Non salire sulle statue e non toccarle."},
+        cendere:{name:"Ponte di Cendere",loc:"Torrente Kahta • Epoca romana",desc:"Ponte romano in pietra con un grande arco, costruito durante il regno dell'imperatore Settimio Severo.",audio:"Il Ponte di Cendere attraversa il torrente Kahta ed è un notevole esempio di ingegneria romana. Fu costruito durante il regno dell'imperatore Settimio Severo, tra il 193 e il 211 d.C. I blocchi di pietra, accuratamente lavorati, sono uniti senza malta. Il ponte è lungo circa 120 metri e largo circa 7 metri. Le iscrizioni sulle colonne ricordano l'imperatore, sua moglie Giulia Domna e i figli Caracalla e Geta. Il ponte collegava le due rive della valle e testimonia l'abilità dei costruttori romani."},
+        karakus:{name:"Tumulo di Karakuş",loc:"Commagene • Tomba reale",desc:"Monumento funerario legato alle donne della famiglia reale di Commagene, noto per le colonne in pietra e l'aquila.",audio:"Il Tumulo di Karakuş è un monumento funerario associato alle donne della famiglia reale di Commagene. Nell'area si trovano alte colonne di pietra, una delle quali è sormontata da una figura di aquila. Il monumento testimonia le tradizioni funerarie e le capacità artistiche dell'antico regno. Seguite i percorsi indicati e proteggete le strutture storiche."},
+        arsemia:{name:"Antica città di Arsemia",loc:"Commagene • Insediamento antico",desc:"Importante centro della Commagene con rilievi rupestri, iscrizioni e resti di edifici sacri.",audio:"Arsemia fu uno dei centri più importanti del regno di Commagene. Qui si conservano rilievi scolpiti nella roccia, iscrizioni e resti architettonici che raccontano il potere reale e la vita religiosa. Tra i monumenti più noti vi sono un rilievo che raffigura una stretta di mano e una lunga iscrizione in greco. Il sito permette di conoscere la storia e i legami culturali dell'antica Commagene."},
+        yenikale:{name:"Castello di Yeni Kale",loc:"Valle di Kahta • Medioevo",desc:"Fortezza di epoche diverse su ripide rocce vicino a Kocahisar, con cisterne, moschea e resti di palazzo.",audio:"Il castello di Yeni Kale sorge su alte e ripide rocce vicino a Kocahisar e domina la valle di Kahta. La data delle prime costruzioni non è certa; le origini potrebbero risalire al periodo della Commagene. In seguito la fortezza fu utilizzata e modificata in epoca romana, artuqide, selgiuchide, mamelucca e ottomana. All'interno si trovano resti di palazzi, una moschea, un mercato, un bagno, una prigione, cisterne e canali d'acqua. Dalla posizione elevata si gode la vista sulla valle e su Arsemia."},
+        seytan:{name:"Ponte del Diavolo",loc:"Dintorni di Kahta • Ponte storico",desc:"Ponte storico in pietra nei dintorni di Kahta, legato alle leggende locali.",audio:"Il Ponte del Diavolo è una delle strutture storiche visitabili nei dintorni di Kahta. Il suo nome è legato a leggende locali tramandate di generazione in generazione. La costruzione in pietra ricorda le tecniche tradizionali e l'importanza dei passaggi su corsi d'acqua e valli. Durante la visita prestate attenzione e non danneggiate la muratura storica."}
+      }
+    };
+
+    const EXTRA_UI_I18N = {
+      ru: {dir:"ltr",preparedBy:"Подготовлено Бератом Кюром",welcomeTitle:"Добро пожаловать в Discover Kahta",welcomeSub:"Выберите язык, чтобы продолжить",welcomeAudioBtn:"🔊 Прослушать вступительный аудиогид",stopAudioBtn:"⏹ Остановить аудио",speakSection:"🔊 Слушать",routeNarration:"Маршрут по Коммагене на один день: курган Каракуш, мост Джендере, Арсемия и крепость Ени-Кале, затем вершина Немрут-Даг к закату.",foodNarration:"Популярные блюда региона: адыяманский чиг-кёфте, хыта́п, запеканка Бесни, ичли-кёфте, блюда из баклажанов и десерт шиллик.",saucesNarration:"Местные соусы: гранатовый соус, острый перец исот и чесночный йогуртовый или кунжутный соус.",transportNarration:"Транспортные пункты: аэропорт Адыяман, центр Кахты и автовокзал, а также дорога к вершине Немрут-Даг.",sosNarration:"В экстренной ситуации поделитесь GPS-координатами или позвоните по номеру 112.",navMonuments:"Исторические места",navFavorites:"Избранное",navRoute:"Маршрут",navFood:"Еда",navSauces:"Соусы",navTransport:"Транспорт",navSos:"Помощь",navFaq:"Вопросы",changeLang:"🌐 Язык",musicOn:"🎵 Музыка: вкл.",musicOff:"🎵 Музыка: выкл.",stopAllBtn:"⏹ Остановить аудио",heroTitle:"Откройте для себя <em>Кахту</em> — сердце Коммагены",heroSub:"Изучайте памятники, расстояния от вашего местоположения и прокладывайте маршрут.",btnLocate:"📍 Определить местоположение",gpsDefault:"📍 Ожидание местоположения — ориентир: центр Кахты",gpsFound:"📍 GPS активен — расстояния обновлены",sunTitle:"🌅 Время до заката на Немрут-Даге",sunrise:"Восход",sunset:"Закат",coldAlert:"🧥 На вершине Немрут-Дага намного холоднее, чем в центре. Возьмите тёплую куртку.",monKicker:"Фотогид",monTitle:"Исторические места, расстояния и маршруты",monSub:"Изучите фотографии, расстояния и маршруты к шести историческим местам.",photoTag:"📷 Фотогид",foodBadge:"🍽 Местное блюдо",sauceBadge:"🫙 Местный соус",routeKicker:"Рекомендуемый план",routeTitle:"Однодневный маршрут по Коммагене",foodKicker:"Местная кухня",foodTitle:"Блюда",s1:"Гранатовый соус",s1d:"Густой кисло-сладкий соус из гранатового сока.",s2:"Перец исот",s2d:"Ароматный сушёный острый перец региона.",s3:"Йогуртовый и кунжутный соусы",s3d:"Соусы на основе йогурта с чесноком или кунжутной пасты.",directions:"🧭 Маршрут",audio:"🔊 Аудиогид",km:"км",directionsLabel:"Маршрут",sosDesc:"В экстренной ситуации используйте официальные службы помощи.",btnShareLoc:"📍 Поделиться местоположением",footerNote:"Discover Kahta — путеводитель по истории, культуре и кухне Кахты.",f1:"Адыяманский чиг-кёфте",f1d:"Традиционное блюдо из мелкого булгура, специй и зелени.",f2:"Хыта́п",f2d:"Местная выпечка с начинкой.",f3:"Запеканка Бесни",f3d:"Блюдо из баранины и овощей, приготовленное в духовке.",f4:"Ичли-кёфте",f4d:"Булгурные шарики с пикантной начинкой.",f5:"Запечённые баклажаны",f5d:"Блюдо из баклажанов, фарша и овощей.",f6:"Десерт шиллик",f6d:"Тонкие блинчики с орехами и сиропом.",f7:"Плов из булгура Кахты",f7d:"Местный плов из крупного булгура.",f8:"Суп из баклажанов и айрана Кахты",f8d:"Местный суп из айрана, баклажанов и булгура."},
+      pt: {dir:"ltr",preparedBy:"Preparado por Berat Kür",welcomeTitle:"Bem-vindo ao Discover Kahta",welcomeSub:"Selecione o seu idioma para continuar",welcomeAudioBtn:"🔊 Ouvir o guia áudio de introdução",stopAudioBtn:"⏹ Parar áudio",speakSection:"🔊 Ouvir",routeNarration:"Roteiro de um dia pela Comagena: Túmulo de Karakuş, Ponte de Cendere, Arsemia e Yeni Kale, terminando no Monte Nemrut ao pôr do sol.",foodNarration:"Pratos populares da região: çiğ köfte de Adıyaman, Hıtap, Besni Tavası, içli köfte, pratos de beringela e a sobremesa Şillik.",saucesNarration:"Molhos regionais: melaço de romã, pimenta isot e molho de iogurte com alho ou molho de tahini.",transportNarration:"Pontos de transporte: Aeroporto de Adıyaman, centro e terminal rodoviário de Kahta e estrada para o cume do Monte Nemrut.",sosNarration:"Em caso de emergência, partilhe a localização GPS ou ligue para o número 112.",navMonuments:"Locais históricos",navFavorites:"Favoritos",navRoute:"Roteiro",navFood:"Comida",navSauces:"Molhos",navTransport:"Transportes",navSos:"Emergência",navFaq:"Perguntas",changeLang:"🌐 Idioma",musicOn:"🎵 Música: ligada",musicOff:"🎵 Música: desligada",stopAllBtn:"⏹ Parar áudio",heroTitle:"Explore <em>Kahta</em>, o coração da Comagena",heroSub:"Descubra monumentos, veja distâncias a partir da sua localização e obtenha direções.",btnLocate:"📍 Encontrar a minha localização",gpsDefault:"📍 A aguardar localização — centro de Kahta como referência",gpsFound:"📍 GPS ativo — distâncias atualizadas",sunTitle:"🌅 Contagem decrescente para o pôr do sol no Nemrut",sunrise:"Nascer do sol",sunset:"Pôr do sol",coldAlert:"🧥 O cume do Nemrut é muito mais frio do que o centro. Leve um casaco quente.",monKicker:"Guia fotográfico",monTitle:"Locais históricos, distâncias e direções",monSub:"Explore fotografias, distâncias e direções para seis locais históricos.",photoTag:"📷 Guia visual",foodBadge:"🍽 Prato local",sauceBadge:"🫙 Molho local",routeKicker:"Plano sugerido",routeTitle:"Roteiro de um dia pela Comagena",foodKicker:"Cozinha local",foodTitle:"Pratos",s1:"Melaço de romã",s1d:"Condimento espesso e agridoce feito de sumo de romã.",s2:"Pimenta isot",s2d:"Pimenta seca aromática típica da região.",s3:"Molhos de iogurte e tahini",s3d:"Molhos preparados com iogurte e alho ou pasta de sésamo.",directions:"🧭 Direções",audio:"🔊 Guia áudio",km:"km",directionsLabel:"Direções",sosDesc:"Em caso de emergência, contacte os serviços oficiais de socorro.",btnShareLoc:"📍 Partilhar localização",footerNote:"Discover Kahta — guia de história, cultura e gastronomia de Kahta.",f1:"Çiğ köfte de Adıyaman",f1d:"Especialidade tradicional de bulgur fino, especiarias e ervas frescas.",f2:"Hıtap",f2d:"Pastelaria local recheada e assada.",f3:"Besni Tavası",f3d:"Prato de borrego e legumes preparado no forno.",f4:"İçli köfte",f4d:"Bolinhos de bulgur com recheio temperado.",f5:"Beringela assada",f5d:"Prato de beringela com carne picada e legumes.",f6:"Doce Şillik",f6d:"Camadas finas de massa com nozes e calda.",f7:"Arroz de bulgur de Kahta",f7d:"Prato local preparado com bulgur de grão grosso.",f8:"Sopa de beringela e ayran de Kahta",f8d:"Sopa local preparada com ayran, beringela e bulgur."},
+      it: {dir:"ltr",preparedBy:"Preparato da Berat Kür",welcomeTitle:"Benvenuti in Discover Kahta",welcomeSub:"Seleziona la lingua per continuare",welcomeAudioBtn:"🔊 Ascolta la guida audio introduttiva",stopAudioBtn:"⏹ Ferma l'audio",speakSection:"🔊 Ascolta",routeNarration:"Itinerario di un giorno nella Commagene: Tumulo di Karakuş, Ponte di Cendere, Arsemia e Yeni Kale, poi Monte Nemrut al tramonto.",foodNarration:"Piatti tipici della regione: çiğ köfte di Adıyaman, Hıtap, Besni Tavası, içli köfte, piatti di melanzane e il dolce Şillik.",saucesNarration:"Salse locali: melassa di melograno, peperoncino isot e salsa allo yogurt con aglio o salsa tahina.",transportNarration:"Punti di trasporto: aeroporto di Adıyaman, centro e stazione degli autobus di Kahta e strada per la vetta del Monte Nemrut.",sosNarration:"In caso di emergenza, condividi la posizione GPS o chiama il numero 112.",navMonuments:"Luoghi storici",navFavorites:"Preferiti",navRoute:"Itinerario",navFood:"Cibo",navSauces:"Salse",navTransport:"Trasporti",navSos:"Emergenza",navFaq:"Domande",changeLang:"🌐 Lingua",musicOn:"🎵 Musica: attiva",musicOff:"🎵 Musica: disattiva",stopAllBtn:"⏹ Ferma l'audio",heroTitle:"Scopri <em>Kahta</em>, il cuore della Commagene",heroSub:"Esplora i monumenti, consulta le distanze dalla tua posizione e ottieni indicazioni.",btnLocate:"📍 Trova la mia posizione",gpsDefault:"📍 In attesa della posizione — centro di Kahta come riferimento",gpsFound:"📍 GPS attivo — distanze aggiornate",sunTitle:"🌅 Conto alla rovescia per il tramonto sul Nemrut",sunrise:"Alba",sunset:"Tramonto",coldAlert:"🧥 La vetta del Nemrut è molto più fredda del centro. Porta una giacca calda.",monKicker:"Guida fotografica",monTitle:"Luoghi storici, distanze e indicazioni",monSub:"Esplora foto, distanze e indicazioni per sei siti storici.",photoTag:"📷 Guida visiva",foodBadge:"🍽 Piatto locale",sauceBadge:"🫙 Salsa locale",routeKicker:"Piano consigliato",routeTitle:"Itinerario di un giorno nella Commagene",foodKicker:"Cucina locale",foodTitle:"Piatti",s1:"Melassa di melograno",s1d:"Condimento denso agrodolce ricavato dal succo di melograno.",s2:"Peperoncino isot",s2d:"Peperoncino essiccato e aromatico tipico della regione.",s3:"Salse allo yogurt e tahina",s3d:"Salse preparate con yogurt e aglio oppure pasta di sesamo.",directions:"🧭 Indicazioni",audio:"🔊 Guida audio",km:"km",directionsLabel:"Indicazioni",sosDesc:"In caso di emergenza, contatta i servizi ufficiali di soccorso.",btnShareLoc:"📍 Condividi posizione",footerNote:"Discover Kahta — guida alla storia, alla cultura e alla cucina di Kahta.",f1:"Çiğ köfte di Adıyaman",f1d:"Specialità tradizionale a base di bulgur fine, spezie ed erbe fresche.",f2:"Hıtap",f2d:"Pasta locale ripiena e cotta al forno.",f3:"Besni Tavası",f3d:"Piatto al forno con agnello e verdure.",f4:"İçli köfte",f4d:"Polpette di bulgur con ripieno saporito.",f5:"Melanzane al forno",f5d:"Piatto di melanzane con carne macinata e verdure.",f6:"Dolce Şillik",f6d:"Sottili crespelle con noci e sciroppo.",f7:"Pilaf di bulgur di Kahta",f7d:"Piatto locale preparato con bulgur a grana grossa.",f8:"Zuppa di melanzane e ayran di Kahta",f8d:"Zuppa locale preparata con ayran, melanzane e bulgur."}
+    };
+    for (const code of Object.keys(EXTRA_UI_I18N)) UI[code] = { ...UI.en, ...EXTRA_UI_I18N[code] };
+
     const VOICE_LANG = {
       tr: "tr-TR", en: "en-US", de: "de-DE", fr: "fr-FR",
-      ar: "ar-SA", es: "es-ES", ku: "ku-TR", ja: "ja-JP", zh: "zh-CN"
+      ar: "ar-SA", es: "es-ES", ku: "ku-TR", ja: "ja-JP", zh: "zh-CN", ru: "ru-RU", pt: "pt-PT", it: "it-IT"
     };
 
     // Kahta ilçe merkezi için yaklaşık referans noktası; GPS izni verilirse gerçek konum kullanılır.
@@ -4392,7 +4560,10 @@
       { lang: "es", title: "Bienvenido a Discover Kahta", sub: "Selecciona tu idioma para continuar • Devam etmek için dilinizi seçin" },
       { lang: "ku", title: "Bi xêr hatin Discover Kahta", sub: "Ji bo berdewamkirinê zimanê xwe hilbijêrin • Devam etmek için dilinizi seçin" },
       { lang: "ja", title: "Discover Kahta へようこそ", sub: "続けるには言語を選択してください • Devam etmek için dilinizi seçin" },
-      { lang: "zh", title: "欢迎来到 Discover Kahta", sub: "请选择您的语言以继续 • Devam etmek için dilinizi seçin" }
+      { lang: "zh", title: "欢迎来到 Discover Kahta", sub: "请选择您的语言以继续 • Devam etmek için dilinizi seçin" },
+      { lang: "ru", title: "Добро пожаловать в Discover Kahta", sub: "Выберите язык, чтобы продолжить" },
+      { lang: "pt", title: "Bem-vindo ao Discover Kahta", sub: "Selecione o seu idioma para continuar" },
+      { lang: "it", title: "Benvenuti in Discover Kahta", sub: "Seleziona la lingua per continuare" }
     ];
     let welcomeIdx = 0;
 
@@ -4498,8 +4669,8 @@
       img.src = photo.url;
       img.alt = `${md.name} fotoğrafı`;
       credit.innerHTML = photo.source
-        ? `Fotoğraf: <a href="${photo.source}" target="_blank" rel="noopener">${photo.credit || "Görsel kaynağı"}</a>`
-        : `Fotoğraf: ${photo.credit || ""}` +
+        ? `${({pt:"Foto: ",it:"Foto: ",ru:"Фото: "}[currentLang] || "Fotoğraf: ")}<a href="${photo.source}" target="_blank" rel="noopener">${photo.credit || ({pt:"Fonte da imagem",it:"Fonte dell’immagine",ru:"Источник изображения"}[currentLang] || "Görsel kaynağı")}</a>`
+        : `${({pt:"Foto: ",it:"Foto: ",ru:"Фото: "}[currentLang] || "Fotoğraf: ")}${photo.credit || ""}` +
           (mon.photoSource ? ` · <a href="${mon.photoSource}" target="_blank" rel="noopener">Fotoğraf kaynağı</a>` : "");
       credit.classList.add("visible");
     }
@@ -4528,7 +4699,10 @@
       es: { nav:"Favoritos", kicker:"Tu selección", title:"Mis favoritos", subtitle:"Guarda los monumentos, platos y salsas que te gusten. Los favoritos se guardan en este dispositivo.", empty:"Todavía no has guardado nada. Toca el corazón de una tarjeta para añadirla aquí.", add:"Añadir a favoritos", remove:"Quitar de favoritos", open:"Abrir elemento", monument:"Monumento", food:"Plato", sauce:"Salsa", count:"Elementos guardados: {count}", added:"Añadido a favoritos.", removed:"Eliminado de favoritos.", storageWarning:"El navegador bloqueó el almacenamiento local; los favoritos podrían conservarse solo durante esta sesión." },
       ku: { nav:"Bijareyên min", kicker:"Lîsteya te", title:"Bijareyên min", subtitle:"Cihên dîrokî, xwarin û sosên ku tu hez dikî tomar bike. Bijare li ser vê cîhazê têne hilanîn.", empty:"Te hê tiştek tomar nekiriye. Ji bo zêdekirinê li ser dilê karta cihê dîrokî, xwarin an sosê bitikîne.", add:"Li bijareyan zêde bike", remove:"Ji bijareyan derxe", open:"Veke", monument:"Cihê dîrokî", food:"Xwarin", sauce:"Sos", count:"Tiştên tomarkirî: {count}", added:"Li bijareyan hate zêdekirin.", removed:"Ji bijareyan hate derxistin.", storageWarning:"Gerok hilanîna herêmî asteng kir; dibe ku bijare tenê di vê danişînê de bimînin." },
       ja: { nav:"お気に入り", kicker:"保存リスト", title:"お気に入り", subtitle:"気に入った史跡、料理、ソースを保存できます。お気に入りはこの端末に保存されます。", empty:"まだ保存した項目はありません。各カードのハートを押すとここに追加されます。", add:"お気に入りに追加", remove:"お気に入りから削除", open:"項目を開く", monument:"史跡", food:"料理", sauce:"ソース", count:"保存した項目：{count}", added:"お気に入りに追加しました。", removed:"お気に入りから削除しました。", storageWarning:"ブラウザーがローカル保存をブロックしました。お気に入りはこのセッション中のみ保持される場合があります。" },
-      zh: { nav:"收藏夹", kicker:"我的清单", title:"我的收藏", subtitle:"保存喜欢的古迹、美食和酱料。收藏内容保存在此设备上。", empty:"你还没有收藏内容。点击卡片上的爱心即可添加到这里。", add:"添加到收藏", remove:"取消收藏", open:"打开内容", monument:"历史古迹", food:"美食", sauce:"酱料", count:"已保存项目：{count}", added:"已添加到收藏。", removed:"已从收藏中移除。", storageWarning:"浏览器阻止了本地存储；收藏内容可能仅在本次会话中保留。" }
+      zh: { nav:"收藏夹", kicker:"我的清单", title:"我的收藏", subtitle:"保存喜欢的古迹、美食和酱料。收藏内容保存在此设备上。", empty:"你还没有收藏内容。点击卡片上的爱心即可添加到这里。", add:"添加到收藏", remove:"取消收藏", open:"打开内容", monument:"历史古迹", food:"美食", sauce:"酱料", count:"已保存项目：{count}", added:"已添加到收藏。", removed:"已从收藏中移除。", storageWarning:"浏览器阻止了本地存储；收藏内容可能仅在本次会话中保留。" },
+      ru: { nav:"Избранное", kicker:"Ваш список", title:"Избранное", subtitle:"Сохраняйте понравившиеся достопримечательности, блюда и соусы. Список хранится на этом устройстве.", empty:"Пока ничего не сохранено. Нажмите на сердечко на карточке, чтобы добавить элемент.", add:"Добавить в избранное", remove:"Убрать из избранного", open:"Открыть", monument:"Историческое место", food:"Блюдо", sauce:"Соус", count:"Сохранено: {count}", added:"Добавлено в избранное.", removed:"Удалено из избранного.", storageWarning:"Браузер заблокировал локальное хранилище; избранное может сохраниться только на время сеанса." },
+      pt: { nav:"Favoritos", kicker:"A sua lista", title:"Os meus favoritos", subtitle:"Guarde os monumentos, pratos e molhos de que gosta. Os favoritos ficam guardados neste dispositivo.", empty:"Ainda não guardou nada. Toque no coração de um cartão para adicionar um elemento.", add:"Adicionar aos favoritos", remove:"Remover dos favoritos", open:"Abrir item", monument:"Local histórico", food:"Prato", sauce:"Molho", count:"Itens guardados: {count}", added:"Adicionado aos favoritos.", removed:"Removido dos favoritos.", storageWarning:"O navegador bloqueou o armazenamento local; os favoritos podem ficar disponíveis apenas durante esta sessão." },
+      it: { nav:"Preferiti", kicker:"La tua lista", title:"I miei preferiti", subtitle:"Salva i monumenti, i piatti e le salse che ti piacciono. I preferiti vengono conservati su questo dispositivo.", empty:"Non hai ancora salvato nulla. Tocca il cuore su una scheda per aggiungere un elemento.", add:"Aggiungi ai preferiti", remove:"Rimuovi dai preferiti", open:"Apri elemento", monument:"Luogo storico", food:"Piatto", sauce:"Salsa", count:"Elementi salvati: {count}", added:"Aggiunto ai preferiti.", removed:"Rimosso dai preferiti.", storageWarning:"Il browser ha bloccato la memoria locale; i preferiti potrebbero restare disponibili solo per questa sessione." }
     };
 
     const FAVORITE_STORAGE_KEY = "discoverKahtaFavoritesV1";
@@ -4734,12 +4908,12 @@
       if (!grid) return;
 
       grid.innerHTML = MONUMENTS.map((m, idx) => {
-        const md = m[currentLang] || m.tr;
+        const md = (EXTRA_MONUMENT_I18N[currentLang] && EXTRA_MONUMENT_I18N[currentLang][m.id]) || m[currentLang] || m.tr;
         const dist = getDistanceKm(userCoords.lat, userCoords.lon, m.lat, m.lon).toFixed(1);
         const mapsUrl = getMonumentDirections(m);
         const artSvg = SCENIC_SVG[m.id] || SCENIC_SVG.nemrut;
         const photoMarkup = m.photo
-          ? `<img class="real-monument-photo" src="${m.photo.url}" alt="${md.name} gerçek fotoğrafı" loading="lazy" decoding="async" fetchpriority="low" onerror="handleSiteImageError(this)" /><div style="display:none">${artSvg}</div>${m.photo.source ? `<a class="photo-credit" href="${m.photo.source}" target="_blank" rel="noopener">Fotoğraf: ${m.photo.credit} · Kaynak</a>` : `<span class="photo-credit">Fotoğraf: ${m.photo.credit}</span>`}`
+          ? `<img class="real-monument-photo" src="${m.photo.url}" alt="${md.name} gerçek fotoğrafı" loading="lazy" decoding="async" fetchpriority="low" onerror="handleSiteImageError(this)" /><div style="display:none">${artSvg}</div>${m.photo.source ? `<a class="photo-credit" href="${m.photo.source}" target="_blank" rel="noopener">${({pt:"Foto: ",it:"Foto: ",ru:"Фото: "}[currentLang] || "Fotoğraf: ")}${m.photo.credit} · ${({pt:"Fonte",it:"Fonte",ru:"Источник"}[currentLang] || "Kaynak")}</a>` : `<span class="photo-credit">${({pt:"Foto: ",it:"Foto: ",ru:"Фото: "}[currentLang] || "Fotoğraf: ")}${m.photo.credit}</span>`}`
           : `${artSvg}<a class="photo-credit" href="${m.photoSource || '#'}" target="_blank" rel="noopener">${m.photoSource ? 'Gerçek fotoğraf galerisi' : 'Fotoğraf yakında eklenecek'}</a>`;
 
         return `
@@ -4756,7 +4930,7 @@
                 <p class="card-desc">${md.desc}</p>
               </div>
               <div class="card-actions">
-                <button type="button" class="btn-soft detail-open-btn" data-detail-monument="${m.id}">${currentLang === "tr" ? "📖 Detaylı Bilgi" : currentLang === "en" ? "📖 More Details" : currentLang === "de" ? "📖 Mehr erfahren" : currentLang === "fr" ? "📖 En savoir plus" : currentLang === "ar" ? "📖 تفاصيل أكثر" : currentLang === "es" ? "📖 Más detalles" : currentLang === "ku" ? "📖 Agahiyên zêdetir" : currentLang === "ja" ? "📖 詳細情報" : "📖 更多信息"}</button>
+                <button type="button" class="btn-soft detail-open-btn" data-detail-monument="${m.id}">${({tr:"📖 Detaylı Bilgi",en:"📖 More Details",de:"📖 Mehr erfahren",fr:"📖 En savoir plus",ar:"📖 تفاصيل أكثر",es:"📖 Más detalles",ku:"📖 Agahiyên zêdetir",ja:"📖 詳細情報",ru:"📖 Подробнее",pt:"📖 Mais informações",it:"📖 Maggiori informazioni"}[currentLang] || "📖 More Details")}</button>
                 <a class="btn-accent" href="${mapsUrl}" target="_blank" rel="noopener">${t.directions}</a>
                 <button type="button" class="favorite-toggle" data-favorite-type="monument" data-favorite-id="${m.id}" aria-pressed="${isFavorite("monument", m.id)}" aria-label="${isFavorite("monument", m.id) ? (FAVORITES_TEXT[currentLang] || FAVORITES_TEXT.tr).remove : (FAVORITES_TEXT[currentLang] || FAVORITES_TEXT.tr).add}"><span aria-hidden="true">${isFavorite("monument", m.id) ? "♥" : "♡"}</span><span>${isFavorite("monument", m.id) ? (FAVORITES_TEXT[currentLang] || FAVORITES_TEXT.tr).remove : (FAVORITES_TEXT[currentLang] || FAVORITES_TEXT.tr).add}</span></button>
                 <button type="button" class="btn-primary" data-speak-monument="${m.id}">${t.audio}</button>
@@ -4770,13 +4944,13 @@
         btn.addEventListener("click", () => {
           const mon = MONUMENTS.find(item => item.id === btn.getAttribute("data-detail-monument"));
           if (!mon) return;
-          const md = mon[currentLang] || mon.tr;
+          const md = (EXTRA_MONUMENT_I18N[currentLang] && EXTRA_MONUMENT_I18N[currentLang][mon.id]) || mon[currentLang] || mon.tr;
           document.getElementById("monumentDetailTitle").textContent = md.name;
           document.getElementById("monumentDetailLocation").textContent = md.loc;
           document.getElementById("monumentDetailText").textContent = md.audio || md.desc;
           activeDetailAudio = md.audio || md.desc;
           activeDetailAudioLang = currentLang;
-          document.getElementById("detailSpeakBtn").textContent = currentLang === "tr" ? "🔊 Uzun Sesli Rehberi Dinle" : "🔊 Listen to Audio Guide";
+          document.getElementById("detailSpeakBtn").textContent = ({tr:"🔊 Uzun Sesli Rehberi Dinle",en:"🔊 Listen to Audio Guide",ru:"🔊 Слушать подробный аудиогид",pt:"🔊 Ouvir o guia áudio completo",it:"🔊 Ascolta la guida audio completa"}[currentLang] || "🔊 Listen to Audio Guide");
           showMonumentPhoto(mon);
           currentReportContext = { category: "Tarihi eser", item: md.name };
           renderRatingPanel(mon.id, "monument");
@@ -5131,17 +5305,119 @@ Bu çorbanın ayırt edici yönlerinden biri patlıcan ile ayranın birlikte kul
       }
     }
 
-    let kahtaSunTimes = [];
+    // Gün doğumu / batımı: Kahta koordinatları için cihazda hesaplanır (internet gerekmez)
+    function computeSunTimes(dayKey) {
+      const rad = Math.PI / 180, lat = 37.785, lon = 38.623;
+      const noonUtc = Date.parse(dayKey + "T12:00:00Z");
+      const n = Math.round(noonUtc / 86400000 + 2440587.5 - 2451545);
+      const J = n - lon / 360;
+      const M = (357.5291 + 0.98560028 * J) % 360;
+      const C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+      const L = (M + C + 282.9372) % 360;
+      const transit = 2451545 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+      const dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+      const w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad;
+      const toDate = j => new Date((j - 2440587.5) * 86400000);
+      return { sunrise: toDate(transit - w / 360), sunset: toDate(transit + w / 360) };
+    }
+
+    // offset: 0 = bugün, 1 = yarın (Türkiye saatine göre)
+    function sunTimesFor(offset) {
+      const key = new Date(Date.now() + 3 * 3600000 + offset * 86400000).toISOString().slice(0, 10);
+      const result = computeSunTimes(key);
+      const d = latestKahtaWeather && latestKahtaWeather.daily;
+      const i = d ? d.time.indexOf(key) : -1;
+      if (i !== -1) {
+        result.sunrise = new Date(d.sunrise[i] + ":00+03:00");
+        result.sunset = new Date(d.sunset[i] + ":00+03:00");
+      }
+      return result;
+    }
+
+    const COUNTDOWN_TEXT = {
+      tr:["Gün doğumuna kalan süre","Gün batımına kalan süre","İnternet yok: fotoğrafların bir kısmı ve hava durumu görünmeyebilir."],
+      en:["Time until sunrise","Time until sunset","Offline: some photos and the weather may not appear."],
+      de:["Zeit bis Sonnenaufgang","Zeit bis Sonnenuntergang","Offline: Einige Fotos und das Wetter werden eventuell nicht angezeigt."],
+      fr:["Temps avant le lever du soleil","Temps avant le coucher du soleil","Hors ligne : certaines photos et la météo peuvent manquer."],
+      ar:["الوقت المتبقي للشروق","الوقت المتبقي للغروب","لا يوجد اتصال: قد لا تظهر بعض الصور وحالة الطقس."],
+      es:["Tiempo hasta el amanecer","Tiempo hasta el atardecer","Sin conexión: puede que algunas fotos y el tiempo no aparezcan."],
+      ku:["Dema mayî ji bo hilatina rojê","Dema mayî ji bo rojavabûnê","Înternet tune: hin wêne û rewşa hewayê dibe ku xuya nebin."],
+      ja:["日の出まで","日没まで","オフライン：一部の写真と天気は表示されない場合があります。"],
+      zh:["距日出","距日落","离线：部分照片和天气可能无法显示。"],
+      ru:["До восхода солнца","До заката","Нет сети: часть фото и погода могут не отображаться."],
+      pt:["Tempo até o nascer do sol","Tempo até o pôr do sol","Sem internet: algumas fotos e o clima podem não aparecer."],
+      it:["Tempo all’alba","Tempo al tramonto","Offline: alcune foto e il meteo potrebbero non apparire."]
+    };
+
+    // Kış uyarısı ve tahmini yola çıkış saati
+    // Metinler: [kapalı, kış, en geç çıkış ({t} saat), Kahta merkezden, konumundan, geç kaldın, tahmin notu]
+    const TRIP_TEXT = {
+      tr:["⛔ Nemrut zirve yolu kar nedeniyle kapalı. Açılışın Nisan 2027 olması bekleniyor.","❄️ Kış mevsimi: Yola çıkmadan Nemrut yolunun açık olduğunu teyit edin.","🚗 En geç {t}’de yola çıkın","Kahta merkezden","Konumunuzdan","⏰ Bu seferkine yetişmek zor görünüyor.","Yaklaşık tahmindir; yürüyüş ve 15 dakika pay dahildir."],
+      en:["⛔ The Nemrut summit road is closed due to snow. Reopening is expected in April 2027.","❄️ Winter: check that the Nemrut road is open before you leave.","🚗 Leave by {t}","From central Kahta","From your location","⏰ You will probably miss this one.","Rough estimate, including the walk and a 15-minute margin."],
+      de:["⛔ Die Gipfelstraße ist wegen Schnee gesperrt. Öffnung voraussichtlich April 2027.","❄️ Winter: Prüfen Sie vor der Abfahrt, ob die Straße offen ist.","🚗 Spätestens um {t} losfahren","Ab Kahta Zentrum","Ab Ihrem Standort","⏰ Das ist wohl nicht mehr zu schaffen.","Grobe Schätzung inkl. Fußweg und 15 Minuten Puffer."],
+      fr:["⛔ La route du sommet est fermée à cause de la neige. Réouverture prévue en avril 2027.","❄️ Hiver : vérifiez que la route est ouverte avant de partir.","🚗 Partez au plus tard à {t}","Depuis le centre de Kahta","Depuis votre position","⏰ Il sera difficile d’arriver à temps.","Estimation approximative, marche et 15 minutes de marge comprises."],
+      ar:["⛔ طريق قمة نمرود مغلق بسبب الثلوج. من المتوقع فتحه في أبريل 2027.","❄️ الشتاء: تأكد من فتح الطريق قبل الانطلاق.","🚗 انطلق قبل الساعة {t}","من مركز كاهتا","من موقعك","⏰ يصعب اللحاق بهذا الموعد.","تقدير تقريبي يشمل المشي و15 دقيقة احتياطًا."],
+      es:["⛔ La carretera a la cima está cerrada por nieve. Se espera que abra en abril de 2027.","❄️ Invierno: confirma que la carretera esté abierta antes de salir.","🚗 Sal antes de las {t}","Desde el centro de Kahta","Desde tu ubicación","⏰ Será difícil llegar a tiempo.","Estimación aproximada, con la caminata y 15 minutos de margen."],
+      ku:["⛔ Rêya lûtkeya Nemrûdê ji ber berfê girtî ye. Tê payîn ku di Nîsana 2027an de vebe.","❄️ Zivistan: berî ku derkevin, kontrol bikin ka rê vekirî ye.","🚗 Herî dereng saet {t} derkevin","Ji navenda Kahtayê","Ji cihê we","⏰ Gihîştina vê carê zehmet xuya dike.","Texmîneke nêzîk e; meş û 15 deqîqe zêde tê de ne."],
+      ja:["⛔ ネムルート山頂への道は積雪のため閉鎖中です。再開は2027年4月の見込みです。","❄️ 冬季：出発前に道路の開通を確認してください。","🚗 {t}までに出発","カフタ中心部から","現在地から","⏰ 今回は間に合わない可能性があります。","徒歩と15分の余裕を含む目安です。"],
+      zh:["⛔ 内姆鲁特山顶道路因积雪关闭，预计2027年4月重新开放。","❄️ 冬季：出发前请确认道路是否开放。","🚗 最晚 {t} 出发","从卡赫塔市中心","从您的位置","⏰ 本次可能赶不上了。","粗略估计，含步行和15分钟余量。"],
+      ru:["⛔ Дорога к вершине закрыта из-за снега. Открытие ожидается в апреле 2027 года.","❄️ Зима: перед выездом убедитесь, что дорога открыта.","🚗 Выезжайте не позже {t}","Из центра Кяхты","От вашего местоположения","⏰ Успеть на этот раз вряд ли получится.","Примерная оценка с учётом ходьбы и запаса 15 минут."],
+      pt:["⛔ A estrada do cume está fechada por neve. A reabertura é esperada em abril de 2027.","❄️ Inverno: confirme que a estrada está aberta antes de sair.","🚗 Saia até às {t}","Do centro de Kahta","Da sua localização","⏰ Será difícil chegar a tempo.","Estimativa aproximada, com a caminhada e 15 minutos de folga."],
+      it:["⛔ La strada per la vetta è chiusa per neve. Riapertura prevista ad aprile 2027.","❄️ Inverno: controlla che la strada sia aperta prima di partire.","🚗 Parti entro le {t}","Dal centro di Kahta","Dalla tua posizione","⏰ Sarà difficile arrivare in tempo.","Stima approssimativa, con la camminata e 15 minuti di margine."]
+    };
+    let defaultCoords = null;
+
+    function updateTripInfo(target) {
+      const warn = document.getElementById("winterNote");
+      const box = document.getElementById("departureNote");
+      if (!warn || !box) return;
+      const text = TRIP_TEXT[currentLang] || TRIP_TEXT.tr;
+      const now = new Date();
+      const closed = now < new Date("2027-04-01T00:00:00+03:00");
+      const month = new Date(now.getTime() + 3 * 3600000).getUTCMonth();
+      const winter = month >= 10 || month <= 3;
+      warn.hidden = !(closed || winter);
+      const warning = closed ? text[0] : text[1];
+      if (warn.textContent !== warning) warn.textContent = warning;
+      box.hidden = closed;
+      if (closed) return;
+
+      if (!defaultCoords) defaultCoords = { lat: userCoords.lat, lon: userCoords.lon };
+      let from = userCoords;
+      let located = from.lat !== defaultCoords.lat || from.lon !== defaultCoords.lon;
+      // Çok uzaktaki ziyaretçi için Kahta merkez esas alınır
+      if (getDistanceKm(from.lat, from.lon, 37.980782, 38.740799) > 100) { from = defaultCoords; located = false; }
+      const roadKm = getDistanceKm(from.lat, from.lon, 37.980782, 38.740799) * 2.1;
+      const minutes = roadKm / 40 * 60 + 30 + 15;
+      const leave = new Date(target.getTime() - minutes * 60000);
+      const clock = leave.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" });
+      const main = leave > now ? text[2].replace("{t}", clock) : text[5];
+      const value = `${main} (${text[located ? 4 : 3]}). ${text[6]}`;
+      if (box.textContent !== value) box.textContent = value;
+    }
+
     function updateCountdown() {
       const now = new Date();
-      let target = kahtaSunTimes.map(x => new Date(x)).find(d => d > now);
-      if (!target) { target = new Date(now); target.setHours(17, 15, 0, 0); if (now >= target) target.setDate(target.getDate() + 1); }
+      const today = sunTimesFor(0);
+      let isSunrise = true, target = today.sunrise;
+      if (now >= today.sunrise) { isSunrise = false; target = today.sunset; }
+      if (now >= today.sunset) { isSunrise = true; target = sunTimesFor(1).sunrise; }
       const diff = Math.max(0, target - now);
       const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
       const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
       const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-      const el = document.getElementById("sunCountdown");
-      if (el) el.textContent = `${h}:${m}:${s}`;
+      const set = (id, value) => { const el = document.getElementById(id); if (el && el.textContent !== value) el.textContent = value; };
+      const text = COUNTDOWN_TEXT[currentLang] || COUNTDOWN_TEXT.tr;
+      const w = WEATHER_TEXT[currentLang] || WEATHER_TEXT.tr;
+      const clock = d => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" });
+      set("sunCountdown", `${h}:${m}:${s}`);
+      set("countdownMode", (isSunrise ? "🌅 " : "🌇 ") + text[isSunrise ? 0 : 1]);
+      set("sunriseLabel", `${w.sunrise}: ${clock(today.sunrise)}`);
+      set("sunsetLabel", `${w.sunset}: ${clock(today.sunset)}`);
+      set("offlineNote", text[2]);
+      const note = document.getElementById("offlineNote");
+      if (note) note.hidden = navigator.onLine !== false;
+      updateTripInfo(target);
     }
 
     const WEATHER_TEXT = {
@@ -5171,14 +5447,10 @@ Bu çorbanın ayırt edici yönlerinden biri patlıcan ile ayranın birlikte kul
     function renderKahtaWeather() {
       if (!latestKahtaWeather) return;
       const d=latestKahtaWeather.daily, c=latestKahtaWeather.current, t=WEATHER_TEXT[currentLang]||WEATHER_TEXT.tr;
-      const timeFmt=(v)=>v?new Date(v).toLocaleTimeString(currentLang==="ar"?"ar":currentLang+"-TR".replace("en-TR","en-GB"),{hour:"2-digit",minute:"2-digit",hour12:false}):"--:--";
       const dateFmt=(v)=>new Date(v+"T12:00:00").toLocaleDateString(currentLang,{weekday:"short"});
       document.getElementById("weatherTitle").textContent=t.title;
       document.getElementById("weatherUpdated").textContent=t.updated+": "+new Date().toLocaleTimeString(currentLang,{hour:"2-digit",minute:"2-digit"});
       document.getElementById("weatherSource").textContent=t.source;
-      document.getElementById("sunriseLabel").textContent=t.sunrise+": "+timeFmt(d.sunrise[0]);
-      document.getElementById("sunsetLabel").textContent=t.sunset+": "+timeFmt(d.sunset[0]);
-      kahtaSunTimes=d.sunset||[];
       updateCountdown();
       const [ico,desc]=weatherDescription(c.weather_code);
       document.getElementById("weatherCurrent").innerHTML=`<span class="weather-now-icon">${ico}</span><div><div class="weather-now-temp">${Math.round(c.temperature_2m)}°C</div><div class="weather-now-desc">${desc} • ${t.feels}: ${Math.round(c.apparent_temperature)}°C</div></div><div class="weather-stats"><span>💧 ${t.humidity}: ${c.relative_humidity_2m}%</span><span>💨 ${t.wind}: ${Math.round(c.wind_speed_10m)} km/sa</span></div>`;
@@ -5489,7 +5761,7 @@ Bu çorbanın ayırt edici yönlerinden biri patlıcan ile ayranın birlikte kul
     }
 
     function appendTulparMessage(role, text, speakable = false) {
-      const pack = TULPAR_PACK[currentLang] || TULPAR_PACK.tr;
+      const pack = TULPAR_PACK[currentLang] || TULPAR_PACK.en;
       const bubble = document.createElement("div");
       bubble.className = `tulpar-msg ${role}`;
 
@@ -5511,7 +5783,7 @@ Bu çorbanın ayırt edici yönlerinden biri patlıcan ile ayranın birlikte kul
     }
 
     function renderTulparChips() {
-      const pack = TULPAR_PACK[currentLang] || TULPAR_PACK.tr;
+      const pack = TULPAR_PACK[currentLang] || TULPAR_PACK.en;
       tulparPrompts.innerHTML = "";
       pack.chips.forEach(item => {
         const chip = document.createElement("button");
@@ -5524,7 +5796,7 @@ Bu çorbanın ayırt edici yönlerinden biri patlıcan ile ayranın birlikte kul
     }
 
     function syncTulparLanguage(resetGreeting = false) {
-      const pack = TULPAR_PACK[currentLang] || TULPAR_PACK.tr;
+      const pack = TULPAR_PACK[currentLang] || TULPAR_PACK.en;
       document.getElementById("tulparFabLabel").textContent = pack.btn.replace(/^🤖\s*/, "");
       tulparFab.setAttribute("aria-label", pack.btn.replace(/^🤖\s*/, ""));
       document.getElementById("btnOpenTulparLabel").textContent = pack.btn.replace(/^🤖\s*/, "");
@@ -5539,51 +5811,79 @@ Bu çorbanın ayırt edici yönlerinden biri patlıcan ile ayranın birlikte kul
       }
     }
 
-    // Gerçek, serbest sorulu AI yanıtları için sunucuda bu endpoint'i etkinleştirin.
-    // Endpoint JSON: { message, language, history } almalı; { answer: "..." } döndürmelidir.
-    // API anahtarı tarayıcıya yazılmamalı, yalnızca sunucu ortam değişkeninde tutulmalıdır.
-    // Cloudflare Worker adresini yayımladıktan sonra aşağıdaki adresi kendi Worker URL'inle değiştir.
-    // Örnek: https://discover-kahta-tulpar.kullaniciadi.workers.dev
-    const TULPAR_API_URL = "https://YOUR-TULPAR-WORKER-URL.workers.dev";
+    // Ücretsiz çevrimdışı Tulpar: site içeriğinde arama yapar; API veya gizli anahtar kullanmaz.
+    // Bu sürüm üretken bir yapay zekâ değildir; yalnızca sitede bulunan bilgileri eşleştirir.
+    const TULPAR_OFFLINE_TEXT = {
+      tr: { unknown:"Bu konuda şu an elimde doğrulanmış bir bilgi yok. Kahta ve Discover Kahta içeriğiyle ilgili sorularını yanıtlayabilirim.", hello:"Merhaba! Sana Kahta'nın tarihi, yemekleri, ulaşımı ve gezi rotaları hakkında yardımcı olabilirim.", thanks:"Rica ederim! Başka bir konuda yardımcı olabilir miyim?" },
+      en: { unknown:"I don't have verified information about that in this offline version. I can help with the information available on Discover Kahta.", hello:"Hello! I can help with Kahta's history, food, transport and travel routes.", thanks:"You're welcome! Is there anything else I can help with?" },
+      de: { unknown:"Dazu habe ich in dieser Offline-Version keine verifizierten Informationen. Ich kann mit den Inhalten von Discover Kahta helfen.", hello:"Hallo! Ich helfe dir gern mit Geschichte, Essen, Verkehr und Reiserouten in Kahta.", thanks:"Gern geschehen! Kann ich noch bei etwas helfen?" },
+      fr: { unknown:"Je ne dispose pas d'informations vérifiées à ce sujet dans cette version hors ligne. Je peux vous aider avec le contenu de Discover Kahta.", hello:"Bonjour ! Je peux vous aider sur l'histoire, la cuisine, les transports et les itinéraires de Kahta.", thanks:"Avec plaisir ! Puis-je vous aider pour autre chose ?" },
+      ar: { unknown:"لا تتوفر لديّ معلومات موثوقة عن هذا الموضوع في النسخة غير المتصلة. يمكنني المساعدة بمعلومات Discover Kahta.", hello:"مرحباً! يمكنني مساعدتك بمعلومات عن تاريخ كاهتا وطعامها ووسائل النقل ومسارات الزيارة.", thanks:"على الرحب والسعة! هل يمكنني مساعدتك في شيء آخر؟" },
+      es: { unknown:"No tengo información verificada sobre ese tema en esta versión sin conexión. Puedo ayudarte con el contenido de Discover Kahta.", hello:"¡Hola! Puedo ayudarte con la historia, la comida, el transporte y las rutas de Kahta.", thanks:"¡De nada! ¿Puedo ayudarte con algo más?" },
+      ku: { unknown:"Di vê guhertoya bêînternet de agahiyên piştrastkirî li ser vê mijarê tune ne. Ez dikarim bi naveroka Discover Kahta alîkarî bikim.", hello:"Silav! Ez dikarim di derbarê dîrok, xwarin, veguhastin û rêyên gera Kahta de alîkarî bikim.", thanks:"Ser çavan! Ma dikarim di tiştekî din de alîkarî bikim?" },
+      ja: { unknown:"このオフライン版には、この話題について確認済みの情報がありません。Discover Kahtaの掲載情報についてお手伝いできます。", hello:"こんにちは！カフタの歴史、料理、交通、観光ルートについてお手伝いします。", thanks:"どういたしまして！ほかにお手伝いできることはありますか？" },
+      zh: { unknown:"此离线版本没有关于该主题的可靠信息。我可以帮助你了解 Discover Kahta 网站中的内容。", hello:"你好！我可以帮助你了解卡赫塔的历史、美食、交通和旅游路线。", thanks:"不客气！还需要我帮忙吗？" },
+      ru: { unknown:"В этой автономной версии у меня нет проверенной информации по этой теме. Я могу помочь с материалами Discover Kahta.", hello:"Здравствуйте! Я помогу с информацией об истории, кухне, транспорте и маршрутах Кахты.", thanks:"Пожалуйста! Могу ли я помочь ещё чем-нибудь?" },
+      pt: { unknown:"Nesta versão offline, não tenho informações verificadas sobre esse assunto. Posso ajudar com o conteúdo do Discover Kahta.", hello:"Olá! Posso ajudar com a história, a gastronomia, os transportes e os roteiros de Kahta.", thanks:"De nada! Posso ajudar em mais alguma coisa?" },
+      it: { unknown:"In questa versione offline non ho informazioni verificate su questo argomento. Posso aiutarti con i contenuti di Discover Kahta.", hello:"Ciao! Posso aiutarti con la storia, la cucina, i trasporti e gli itinerari di Kahta.", thanks:"Prego! Posso aiutarti con qualcos'altro?" }
+    };
+
+    function foldTulparText(value) {
+      return String(value || "").toLocaleLowerCase(currentLang === "tr" ? "tr-TR" : undefined)
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[ıİ]/g, "i").replace(/[^a-z0-9\u00c0-\u024f\u0400-\u04ff\u0600-\u06ff\u3040-\u30ff\u3400-\u9fff\s]/gi, " ")
+        .replace(/\s+/g, " ").trim();
+    }
+
+    function findTulparSiteAnswer(question) {
+      const q = foldTulparText(question);
+      const stop = new Set(["the","and","for","with","what","where","when","how","does","is","are","you","your","can","please","about","that","this","from","have","was","will","und","der","die","das","ist","wie","wo","was","mit","pour","les","des","est","que","qui","como","donde","para","una","del","que","это","как","где","что","для","или","есть","bir","ve","ile","icin","için","nedir","nasıl","nerede","mi","mu","mı","mü","da","de","the"]);
+      const words = q.split(" ").filter(w => w.length > 2 && !stop.has(w));
+      if (!words.length) return null;
+      const selectors = ["#monumentsGrid .card", "#foodGrid .food-card", "#saucesGrid .sauce-card", "#tourist-faq .tourist-faq-item", "#transport .list-item"];
+      const candidates = [];
+      selectors.forEach(selector => document.querySelectorAll(selector).forEach(el => {
+        const text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+        if (text.length > 25) candidates.push(text);
+      }));
+      let best = null, bestScore = 0;
+      for (const candidate of candidates) {
+        const hay = foldTulparText(candidate);
+        let score = 0;
+        words.forEach(word => { if (hay.includes(word)) score += word.length > 5 ? 2 : 1; });
+        if (score > bestScore) { bestScore = score; best = candidate; }
+      }
+      if (!best || bestScore < (words.length > 1 ? 2 : 1)) return null;
+      return best.length > 900 ? best.slice(0, 880).trim() + "…" : best;
+    }
+
+    function getTulparOfflineReply(question, forcedTopic = null) {
+      const pack = TULPAR_PACK[currentLang] || TULPAR_PACK.en;
+      const languageText = TULPAR_OFFLINE_TEXT[currentLang] || TULPAR_OFFLINE_TEXT.en;
+      const q = foldTulparText(question);
+      if (/^(hi|hello|hey|merhaba|selam|hola|bonjour|hallo|ciao|ol[aá]|привет|こんにちは|你好|مرحبا|slav)(\s|$)/i.test(q)) return languageText.hello;
+      if (/^(thanks|thank you|tesekkur|tesekkurler|sag ol|merci|danke|gracias|obrigado|grazie|спасибо|ありがとう|谢谢|شكرا)(\s|$)/i.test(q)) return languageText.thanks;
+      const topic = forcedTopic || detectTopic(question);
+      if (topic !== "general" && pack.answers[topic]) return pack.answers[topic];
+      const siteAnswer = findTulparSiteAnswer(question);
+      if (siteAnswer) return siteAnswer;
+      return languageText.unknown;
+    }
 
     async function handleTulparQuery(queryText, forcedTopic = null) {
-      const clean = queryText.trim();
+      const clean = String(queryText || "").trim();
       if (!clean) return;
-      const pack = TULPAR_PACK[currentLang] || TULPAR_PACK.tr;
+      const pack = TULPAR_PACK[currentLang] || TULPAR_PACK.en;
       appendTulparMessage("user", clean, false);
-
       const thinkingEl = document.createElement("div");
       thinkingEl.className = "tulpar-msg bot";
       thinkingEl.textContent = pack.thinking;
       tulparMessages.appendChild(thinkingEl);
       tulparMessages.scrollTop = tulparMessages.scrollHeight;
-
-      let reply = "";
-      try {
-        const history = Array.from(tulparMessages.querySelectorAll(".tulpar-msg"))
-          .filter(el => el !== thinkingEl)
-          .slice(-12)
-          .map(el => ({ role: el.classList.contains("user") ? "user" : "assistant", content: el.textContent }));
-        const response = await fetch(TULPAR_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: clean, language: currentLang, history })
-        });
-        if (!response.ok) throw new Error("AI endpoint unavailable");
-        const data = await response.json();
-        if (!data || typeof data.answer !== "string" || !data.answer.trim()) throw new Error("Empty AI response");
-        reply = data.answer.trim();
-      } catch (error) {
-        const topic = forcedTopic || detectTopic(clean);
-        reply = pack.answers[topic] || pack.answers.general;
-        if (topic === "general") {
-          reply += currentLang === "tr"
-            ? "\n\nNot: Tulpar'ın genel yapay zekâ bağlantısı henüz kurulmadı. Sunucu bağlantısı tamamlandığında farklı konulardaki sorulara da yanıt verebilecek."
-            : "\n\nNote: Tulpar's general AI connection has not been configured yet. It will answer questions across topics once the server connection is completed.";
-        }
-      } finally {
-        if (thinkingEl.parentNode) thinkingEl.remove();
-      }
+      // Arayüz akışını koruyarak yerel bilgi eşleştirmesini çalıştır.
+      await new Promise(resolve => setTimeout(resolve, 180));
+      const reply = getTulparOfflineReply(clean, forcedTopic);
+      if (thinkingEl.parentNode) thinkingEl.remove();
       appendTulparMessage("bot", reply, true);
     }
 
